@@ -360,13 +360,24 @@ body {
   inset: 0;
   z-index: 16;
   pointer-events: none;
-  background: radial-gradient(circle at center, rgba(251, 146, 60, 0.35), rgba(239, 68, 68, 0.55));
-  animation: bombFlashFade 0.38s ease-out forwards;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at center,
+    transparent 28%,
+    rgba(253, 224, 71, 0.35) 52%,
+    rgba(249, 115, 22, 0.85) 78%,
+    rgba(220, 38, 38, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 0 70px rgba(253, 224, 71, 0.85),
+    inset 0 0 140px rgba(249, 115, 22, 0.95);
+  animation: bombFlashFade 0.4s ease-out forwards;
 }
 
 @keyframes bombFlashFade {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
+  0% { opacity: 1; transform: scale(1.04); }
+  35% { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
 }
 
 .hole-cell.exploding {
@@ -380,31 +391,31 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateY(-18%);
+  transform: translateY(-14%);
   z-index: 30;
   overflow: visible;
 }
 
 .explosion-ring {
   position: absolute;
-  width: 160%;
-  height: 160%;
+  width: 120%;
+  height: 120%;
   border-radius: 50%;
-  border: 14px solid #fb923c;
-  background: radial-gradient(circle, rgba(254, 249, 195, 0.98) 0%, rgba(253, 224, 71, 0.94) 32%, rgba(249, 115, 22, 0.9) 64%, rgba(239, 68, 68, 0.6) 86%, transparent 100%);
-  box-shadow: 0 0 80px rgba(249, 115, 22, 0.98), 0 0 140px rgba(239, 68, 68, 0.85);
-  animation: explodeRing 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border: 10px solid rgba(253, 224, 71, 0.95);
+  background: radial-gradient(circle, transparent 58%, rgba(249, 115, 22, 0.45) 78%, rgba(239, 68, 68, 0.65) 95%, transparent 100%);
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.95), inset 0 0 24px rgba(253, 224, 71, 0.75);
+  animation: explodeRing 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes explodeRing {
-  0% { transform: scale(0.5); opacity: 1; }
-  100% { transform: scale(5.2); opacity: 0; }
+  0% { transform: scale(0.35); opacity: 1; }
+  100% { transform: scale(6.2); opacity: 0; }
 }
 
 .explosion-emoji {
-  font-size: clamp(160px, 52vw, 280px);
-  filter: drop-shadow(0 8px 28px rgba(249, 115, 22, 0.9));
-  animation: explodePop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  font-size: clamp(56px, 16vw, 90px);
+  filter: drop-shadow(0 4px 16px rgba(249, 115, 22, 0.9));
+  animation: explodePop 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes explodePop {

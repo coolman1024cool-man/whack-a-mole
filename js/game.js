@@ -430,17 +430,19 @@ class WhackAMoleGame {
       cellEl.classList.remove('exploding');
     }, 360);
 
-    // 2. 全螢幕震動與紅橘色閃光
+    // 2. 全螢幕震動與邊緣火海閃光（重新觸發確保連續按到炸彈也流暢）
     this.appEl.classList.remove('screen-shake');
     void this.appEl.offsetWidth;
     this.appEl.classList.add('screen-shake');
 
+    this.bombFlashEl.classList.add('hidden');
+    void this.bombFlashEl.offsetWidth;
     this.bombFlashEl.classList.remove('hidden');
     clearTimeout(this._flashTimer);
     this._flashTimer = setTimeout(() => {
       this.bombFlashEl.classList.add('hidden');
       this.appEl.classList.remove('screen-shake');
-    }, 380);
+    }, 400);
   }
 
   _spawnPopText(cellEl, text, isBomb) {
