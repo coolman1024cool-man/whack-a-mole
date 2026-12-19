@@ -406,17 +406,18 @@ class WhackAMoleGame {
   }
 
   _triggerExplosionFx(cellEl) {
-    // 1. 洞口局部火光衝擊波 + 飛散火星粒子
+    // 1. 洞口上方超大火光衝擊波 + 飛散火星粒子（極短時間內完整覆蓋洞口上方）
+    cellEl.classList.add('exploding');
     const fx = document.createElement('div');
     fx.className = 'explosion-fx';
     fx.innerHTML = `
       <div class="explosion-ring"></div>
       <span class="explosion-emoji">💥</span>
     `;
-    const sparkCount = 8;
+    const sparkCount = 12;
     for (let i = 0; i < sparkCount; i++) {
       const angle = (Math.PI * 2 * i) / sparkCount;
-      const dist = 36 + Math.random() * 22;
+      const dist = 62 + Math.random() * 34;
       const spark = document.createElement('span');
       spark.className = 'explosion-spark';
       spark.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
@@ -424,7 +425,10 @@ class WhackAMoleGame {
       fx.appendChild(spark);
     }
     cellEl.appendChild(fx);
-    setTimeout(() => fx.remove(), 450);
+    setTimeout(() => {
+      fx.remove();
+      cellEl.classList.remove('exploding');
+    }, 360);
 
     // 2. 全螢幕震動與紅橘色閃光
     this.appEl.classList.remove('screen-shake');
