@@ -375,52 +375,52 @@ body {
 
 .explosion-fx {
   position: absolute;
-  inset: -35%;
+  inset: -85%;
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateY(-14%);
+  transform: translateY(-16%);
   z-index: 30;
   overflow: visible;
 }
 
 .explosion-ring {
   position: absolute;
-  width: 85%;
-  height: 85%;
+  width: 110%;
+  height: 110%;
   border-radius: 50%;
-  border: 6px solid #fb923c;
-  background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(249, 115, 22, 0.85) 55%, rgba(239, 68, 68, 0.5) 85%, transparent 100%);
-  box-shadow: 0 0 28px rgba(249, 115, 22, 0.9);
-  animation: explodeRing 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border: 10px solid #fb923c;
+  background: radial-gradient(circle, rgba(254, 249, 195, 0.98) 0%, rgba(253, 224, 71, 0.92) 30%, rgba(249, 115, 22, 0.88) 62%, rgba(239, 68, 68, 0.55) 85%, transparent 100%);
+  box-shadow: 0 0 56px rgba(249, 115, 22, 0.95), 0 0 96px rgba(239, 68, 68, 0.8);
+  animation: explodeRing 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes explodeRing {
-  0% { transform: scale(0.35); opacity: 1; }
-  100% { transform: scale(2.4); opacity: 0; }
+  0% { transform: scale(0.45); opacity: 1; }
+  100% { transform: scale(3.4); opacity: 0; }
 }
 
 .explosion-emoji {
-  font-size: clamp(54px, 16vw, 92px);
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
-  animation: explodePop 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  font-size: clamp(96px, 30vw, 170px);
+  filter: drop-shadow(0 6px 20px rgba(249, 115, 22, 0.85));
+  animation: explodePop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes explodePop {
-  0% { transform: scale(0.4) rotate(-14deg); opacity: 1; }
+  0% { transform: scale(0.45) rotate(-14deg); opacity: 1; }
   45% { transform: scale(1.35) rotate(8deg); opacity: 1; }
   100% { transform: scale(1.05) rotate(0deg); opacity: 0; }
 }
 
 .explosion-spark {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #fde047;
-  box-shadow: 0 0 10px #f97316;
-  animation: sparkFly 0.34s ease-out forwards;
+  box-shadow: 0 0 16px #f97316, 0 0 28px #ef4444;
+  animation: sparkFly 0.36s ease-out forwards;
 }
 
 @keyframes sparkFly {
