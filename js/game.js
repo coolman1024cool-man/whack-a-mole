@@ -417,7 +417,7 @@ class WhackAMoleGame {
     const sparkCount = 12;
     for (let i = 0; i < sparkCount; i++) {
       const angle = (Math.PI * 2 * i) / sparkCount;
-      const dist = 110 + Math.random() * 60;
+      const dist = 180 + Math.random() * 100;
       const spark = document.createElement('span');
       spark.className = 'explosion-spark';
       spark.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);

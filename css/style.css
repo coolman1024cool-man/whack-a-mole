@@ -375,35 +375,35 @@ body {
 
 .explosion-fx {
   position: absolute;
-  inset: -85%;
+  inset: -160%;
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateY(-16%);
+  transform: translateY(-18%);
   z-index: 30;
   overflow: visible;
 }
 
 .explosion-ring {
   position: absolute;
-  width: 110%;
-  height: 110%;
+  width: 160%;
+  height: 160%;
   border-radius: 50%;
-  border: 10px solid #fb923c;
-  background: radial-gradient(circle, rgba(254, 249, 195, 0.98) 0%, rgba(253, 224, 71, 0.92) 30%, rgba(249, 115, 22, 0.88) 62%, rgba(239, 68, 68, 0.55) 85%, transparent 100%);
-  box-shadow: 0 0 56px rgba(249, 115, 22, 0.95), 0 0 96px rgba(239, 68, 68, 0.8);
+  border: 14px solid #fb923c;
+  background: radial-gradient(circle, rgba(254, 249, 195, 0.98) 0%, rgba(253, 224, 71, 0.94) 32%, rgba(249, 115, 22, 0.9) 64%, rgba(239, 68, 68, 0.6) 86%, transparent 100%);
+  box-shadow: 0 0 80px rgba(249, 115, 22, 0.98), 0 0 140px rgba(239, 68, 68, 0.85);
   animation: explodeRing 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes explodeRing {
-  0% { transform: scale(0.45); opacity: 1; }
-  100% { transform: scale(3.4); opacity: 0; }
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(5.2); opacity: 0; }
 }
 
 .explosion-emoji {
-  font-size: clamp(96px, 30vw, 170px);
-  filter: drop-shadow(0 6px 20px rgba(249, 115, 22, 0.85));
+  font-size: clamp(160px, 52vw, 280px);
+  filter: drop-shadow(0 8px 28px rgba(249, 115, 22, 0.9));
   animation: explodePop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -415,11 +415,11 @@ body {
 
 .explosion-spark {
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #fde047;
-  box-shadow: 0 0 16px #f97316, 0 0 28px #ef4444;
+  box-shadow: 0 0 22px #f97316, 0 0 38px #ef4444;
   animation: sparkFly 0.36s ease-out forwards;
 }
 
