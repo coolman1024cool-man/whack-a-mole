@@ -384,7 +384,7 @@ class WhackAMoleGame {
       this.audio.playBomb();
       this._triggerExplosionFx(hole.el);
       this._spawnPopText(hole.el, `💥 -${preset.bombPenalty} 分`, true);
-      if (navigator.vibrate) navigator.vibrate([40, 30, 50]);
+      if (navigator.vibrate) navigator.vibrate([120, 40, 180, 40, 100]);
     } else {
       const isGolden = hole.type === 'golden';
       this.combo += 1;
@@ -442,7 +442,7 @@ class WhackAMoleGame {
     this._flashTimer = setTimeout(() => {
       this.bombFlashEl.classList.add('hidden');
       this.appEl.classList.remove('screen-shake');
-    }, 400);
+    }, 480);
   }
 
   _spawnPopText(cellEl, text, isBomb) {
