@@ -28,7 +28,7 @@ const DIFFICULTY_PRESETS = {
     maxActive: 2,
     goldenChance: 0.18,
     bombChance: 0.08,
-    bombPenalty: 10,
+    bombPenalty: 15,
     bgmBpm: 124,
   },
   adult: {
@@ -43,7 +43,7 @@ const DIFFICULTY_PRESETS = {
     maxActive: 3,
     goldenChance: 0.16,
     bombChance: 0.16,
-    bombPenalty: 20,
+    bombPenalty: 30,
     bgmBpm: 134,
   },
 };
@@ -72,6 +72,8 @@ class WhackAMoleGame {
     this.difficultyBtns = Array.from(document.querySelectorAll('#difficulty-selector .seg-btn'));
     this.gridBtns = Array.from(document.querySelectorAll('#grid-selector .seg-btn'));
     this.bgmBtn = document.getElementById('btn-bgm');
+    this.appEl = document.getElementById('app');
+    this.bombFlashEl = document.getElementById('bomb-flash');
 
     // 狀態與記憶設定
     this.bgmEnabled = localStorage.getItem('mole_bgm_enabled') !== 'false';
@@ -380,8 +382,9 @@ class WhackAMoleGame {
       this.combo = 0;
       this.score = Math.max(0, this.score - preset.bombPenalty);
       this.audio.playBomb();
-      this._spawnPopText(hole.el, `💥 -${preset.bombPenalty}`, true);
-      if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+      this._triggerExplosionFx(hole.el);
+      this._spawnPopText(hole.el, `💥 -${preset.bombPenalty} 分`, true);
+      if (navigator.vibrate) navigator.vibrate([40, 30, 50]);
     } else {
       const isGolden = hole.type === 'golden';
       this.combo += 1;
@@ -400,6 +403,40 @@ class WhackAMoleGame {
 
     this._updateHUD();
     hole.hideTimer = setTimeout(() => this._hideHole(idx, true), 200);
+  }
+
+  _triggerExplosionFx(cellEl) {
+    // 1. 洞口局部火光衝擊波 + 飛散火星粒子
+    const fx = document.createElement('div');
+    fx.className = 'explosion-fx';
+    fx.innerHTML = `
+      <div class="explosion-ring"></div>
+      <span class="explosion-emoji">💥</span>
+    `;
+    const sparkCount = 8;
+    for (let i = 0; i < sparkCount; i++) {
+      const angle = (Math.PI * 2 * i) / sparkCount;
+      const dist = 36 + Math.random() * 22;
+      const spark = document.createElement('span');
+      spark.className = 'explosion-spark';
+      spark.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+      spark.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist)}px`);
+      fx.appendChild(spark);
+    }
+    cellEl.appendChild(fx);
+    setTimeout(() => fx.remove(), 450);
+
+    // 2. 全螢幕震動與紅橘色閃光
+    this.appEl.classList.remove('screen-shake');
+    void this.appEl.offsetWidth;
+    this.appEl.classList.add('screen-shake');
+
+    this.bombFlashEl.classList.remove('hidden');
+    clearTimeout(this._flashTimer);
+    this._flashTimer = setTimeout(() => {
+      this.bombFlashEl.classList.add('hidden');
+      this.appEl.classList.remove('screen-shake');
+    }, 380);
   }
 
   _spawnPopText(cellEl, text, isBomb) {
