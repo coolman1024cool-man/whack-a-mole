@@ -14,6 +14,7 @@ const DIFFICULTY_PRESETS = {
     goldenChance: 0.15,
     bombChance: 0, // 3-5歲不出現炸彈，避免挫折
     bombPenalty: 0,
+    bgmBpm: 114,
   },
   kids_5_8: {
     id: 'kids_5_8',
@@ -28,6 +29,7 @@ const DIFFICULTY_PRESETS = {
     goldenChance: 0.18,
     bombChance: 0.08,
     bombPenalty: 10,
+    bgmBpm: 124,
   },
   adult: {
     id: 'adult',
@@ -42,6 +44,7 @@ const DIFFICULTY_PRESETS = {
     goldenChance: 0.16,
     bombChance: 0.16,
     bombPenalty: 20,
+    bgmBpm: 134,
   },
 };
 
@@ -68,8 +71,12 @@ class WhackAMoleGame {
 
     this.difficultyBtns = Array.from(document.querySelectorAll('#difficulty-selector .seg-btn'));
     this.gridBtns = Array.from(document.querySelectorAll('#grid-selector .seg-btn'));
+    this.bgmBtn = document.getElementById('btn-bgm');
 
     // 狀態與記憶設定
+    this.bgmEnabled = localStorage.getItem('mole_bgm_enabled') !== 'false';
+    this.audio.setBgmEnabled(this.bgmEnabled);
+    this._updateBgmBtn();
     this.difficultyKey = localStorage.getItem('mole_difficulty') || 'kids_3_5';
     if (!DIFFICULTY_PRESETS[this.difficultyKey]) this.difficultyKey = 'kids_3_5';
     const savedGrid = Number(localStorage.getItem('mole_grid') || DIFFICULTY_PRESETS[this.difficultyKey].defaultGrid);
@@ -140,6 +147,12 @@ class WhackAMoleGame {
     }
 
     document.getElementById('btn-start').addEventListener('click', () => this.startGame());
+    this.bgmBtn.addEventListener('click', () => {
+      this.bgmEnabled = !this.bgmEnabled;
+      localStorage.setItem('mole_bgm_enabled', String(this.bgmEnabled));
+      this.audio.setBgmEnabled(this.bgmEnabled);
+      this._updateBgmBtn();
+    });
     document.getElementById('btn-pause').addEventListener('click', () => this.pauseGame());
     document.getElementById('btn-resume').addEventListener('click', () => this.resumeGame());
     document.getElementById('btn-pause-retry').addEventListener('click', () => this.startGame());
@@ -255,8 +268,15 @@ class WhackAMoleGame {
     }, 850);
   }
 
+  _updateBgmBtn() {
+    if (!this.bgmBtn) return;
+    this.bgmBtn.textContent = this.bgmEnabled ? '🔊' : '🔇';
+    this.bgmBtn.setAttribute('aria-label', this.bgmEnabled ? '關閉背景音樂' : '開啟背景音樂');
+  }
+
   _beginPlaying() {
     this.state = 'PLAYING';
+    this.audio.startBgm(this._getPreset().bgmBpm);
     this._startClock();
     this._scheduleNextSpawn(150);
   }
@@ -402,6 +422,7 @@ class WhackAMoleGame {
   pauseGame() {
     if (this.state !== 'PLAYING') return;
     this.state = 'PAUSED';
+    this.audio.stopBgm();
     this._clearAllTimers();
     this.screenPause.classList.remove('hidden');
   }
@@ -410,11 +431,13 @@ class WhackAMoleGame {
     if (this.state !== 'PAUSED') return;
     this.state = 'PLAYING';
     this.screenPause.classList.add('hidden');
+    this.audio.startBgm(this._getPreset().bgmBpm);
     this._startClock();
     this._scheduleNextSpawn(250);
   }
 
   showMenu() {
+    this.audio.stopBgm();
     this._clearAllTimers();
     this.state = 'MENU';
     this.countdownOverlay.classList.add('hidden');
@@ -426,6 +449,7 @@ class WhackAMoleGame {
   }
 
   _finishGame() {
+    this.audio.stopBgm();
     this._clearAllTimers();
     this.state = 'RESULT';
     this.hud.classList.add('hidden');
